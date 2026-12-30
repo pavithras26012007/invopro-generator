@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvoPro — Smart GST Invoice Suite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="app-shell">
+  <!-- LEFT SIDEBAR NAVIGATION -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">✦</span>
+      <div>InvoPro<small>SMART BUSINESS SUITE</small></div>
+    </div>
+    <div class="sidebar-search">
+      <input id="sidebarSearch" type="search" placeholder="Search invoices, clients..." autocomplete="off">
+    </div>
+    <nav>
+      <button class="nav active" data-view="dashboard"><span>▦</span><span>Dashboard</span></button>
+      <button class="nav" data-view="editor"><span>＋</span><span>Create invoice</span></button>
+      <button class="nav" data-view="history"><span>▤</span><span>Invoice history</span></button>
+      <button class="nav" data-view="clients"><span>♙</span><span>Clients</span></button>
+      <button class="nav" data-view="settings"><span>⚙</span><span>Settings</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <span class="online-dot"></span> Offline-ready · Saved in browser
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">BUSINESS OVERVIEW</p>
+        <h1 id="pageHeading" class="typewriter-text">Dashboard</h1>
+        <p class="subheading" id="subHeadingType">Your billing, beautifully organised.</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn ghost" id="themeBtn">◐ Theme</button>
+        <button class="btn primary" id="newInvoiceBtn">＋ New invoice</button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="dashboard" class="view">
+      <div class="welcome-row">
+        <div><h2 id="welcomeType">Good business starts here ✨</h2></div>
+        <span class="date-chip" id="todayLabel"></span>
+      </div>
+      <div class="metrics">
+        <article class="metric metric-teal"><span>Total invoiced</span><strong id="monthTotal">₹0.00</strong><small>This month</small><i>↗</i></article>
+        <article class="metric metric-amber"><span>Amount due</span><strong id="unpaidTotal">₹0.00</strong><small>Unpaid / partial</small><i>◷</i></article>
+        <article class="metric metric-rose"><span>Overdue</span><strong id="overdueCount">0</strong><small>Past due date</small><i>!</i></article>
+        <article class="metric metric-emerald"><span>Invoices</span><strong id="invoiceCount">0</strong><small>All records</small><i>▤</i></article>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- ROUND DONUT CHART & RATING -->
+        <div class="panel chart-panel">
+          <div class="panel-head">
+            <div><h3>Invoice rating &amp; status</h3><p>Paid vs Partial vs Unpaid / Overdue</p></div>
+            <span class="tag">LIVE RATING</span>
+          </div>
+          <div class="donut-layout">
+            <div class="donut-wrap">
+              <div class="donut-chart" id="donutChart">
+                <div class="donut-center">
+                  <strong id="ratingPercent">0%</strong>
+                  <small id="ratingLabel">Collection</small>
+                </div>
+              </div>
+            </div>
+            <div class="donut-legend" id="donutLegend"></div>
+          </div>
+        </div>
+
+        <div class="panel quick-panel">
+          <div class="panel-head"><div><h3>Invoice activity</h3><p>Last 6 months · Rating &amp; amount</p></div><span class="tag">TREND</span></div>
+          <div id="bars" class="bars"></div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid second-row">
+        <div class="panel">
+          <div class="panel-head"><div><h3>Recent invoices</h3><p>Your latest billing activity</p></div><button class="text-btn" data-go="history">View all →</button></div>
+          <div id="recent"></div>
+        </div>
+        <div class="panel quick-panel">
+          <div class="panel-head"><div><h3>Quick actions</h3><p>Keep your work moving</p></div></div>
+          <button class="quick-action" data-go="editor"><span>＋</span><div><b>Create invoice</b><small>Make a new customer bill</small></div><strong>→</strong></button>
+          <button class="quick-action" data-go="history"><span>▤</span><div><b>View history</b><small>Track your payments</small></div><strong>→</strong></button>
+          <button class="quick-action" data-go="settings"><span>⚙</span><div><b>Business profile</b><small>Update UPI &amp; GST details</small></div><strong>→</strong></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDITOR VIEW -->
+    <section id="editor" class="view hidden">
+      <div class="editor-layout">
+        <div class="panel editor-form-panel">
+          <div class="panel-head"><div><h2 id="editorTitle">Create invoice</h2></div><span class="tag">GST + QR READY</span></div>
+          <div class="section-title">Invoice timeline</div>
+          <div class="grid three">
+            <label>Invoice number<input id="invNumber" readonly></label>
+            <label>Issue date<input id="issueDate" type="date"></label>
+            <label>Due date<input id="dueDate" type="date"></label>
+          </div>
+          <div class="grid two profile-grid">
+            <div><div class="section-title">Your business details</div><div class="grid">
+              <label>Business name<input id="bizName" placeholder="Your business name"></label>
+              <label>Business email<input id="bizEmail" type="email" placeholder="you@business.com"></label>
+              <label>Business phone<input id="bizPhone" type="tel" inputmode="numeric" maxlength="10" minlength="10" pattern="[6-9][0-9]{9}" title="Enter 10-digit Indian mobile number" placeholder="9876543210"></label>
+              <label>Business GSTIN<input id="bizGstin" maxlength="15" minlength="15" autocomplete="off" title="15-character GSTIN" placeholder="15-character GSTIN"></label>
+              <label>Business state<input id="bizState" placeholder="e.g. Tamil Nadu"></label>
+              <label>Business state code<input id="bizCode" maxlength="2" placeholder="33"></label>
+              <label class="wide">Business address<textarea id="bizAddress" rows="2"></textarea></label>
+              <label>Bank name<input id="bizBankName" placeholder="Bank name"></label>
+              <label>Account holder<input id="bizAccountName" placeholder="Account holder name"></label>
+              <label>Account number<input id="bizAccountNumber" placeholder="Account number"></label>
+              <label>IFSC code<input id="bizIfsc" placeholder="IFSC code"></label>
+              <label>Branch<input id="bizBranch" placeholder="Branch name"></label>
+              <label>UPI ID (for QR)<input id="bizUpi" placeholder="name@bank"></label>
+              <label>Business logo<input id="logoFile" type="file" accept="image/*"></label>
+            </div></div>
+            <div><div class="section-title">Customer details</div><div class="grid">
+              <label>Customer name<input id="clientName" placeholder="Client / company name"></label>
+              <label>Customer email<input id="clientEmail" type="email" placeholder="customer@email.com"></label>
+              <label>Customer phone<input id="clientPhone" type="tel" inputmode="numeric" maxlength="10" minlength="10" pattern="[6-9][0-9]{9}" title="Enter 10-digit Indian mobile number" placeholder="9876543210"></label>
+              <label>Customer GSTIN<input id="clientGstin" maxlength="15" minlength="15" autocomplete="off" title="15-character GSTIN" placeholder="Optional GSTIN"></label>
+              <label>Customer state<input id="clientState" placeholder="Tamil Nadu"></label>
+              <label>Customer state code<input id="clientCode" maxlength="2" placeholder="33"></label>
+              <label class="wide">Customer address<textarea id="clientAddress" rows="2"></textarea></label>
+            </div></div>
+          </div>
+
+          <div class="row between section-row"><div class="section-title">Products &amp; services</div><button class="btn soft" id="addLine">＋ Add item</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Description</th><th>HSN/SAC</th><th>Qty</th><th>Unit</th><th>Rate (₹)</th><th>Disc %</th><th>GST %</th><th>Taxable (₹)</th><th></th></tr></thead><tbody id="lines"></tbody></table></div>
+
+          <div class="grid two lower">
+            <label>Notes<textarea id="notes" rows="3" placeholder="Thank you for your business!"></textarea></label>
+            <label>Terms &amp; conditions<textarea id="terms" rows="3" placeholder="Payment due by the due date."></textarea></label>
+          </div>
+          <div class="grid two">
+            <label>Payment status<select id="paymentStatus"><option value="Unpaid">Unpaid</option><option value="Partial">Partially paid</option><option value="Paid">Paid</option></select></label>
+            <label>Payment method<select id="paymentMethod"><option value="">Select method</option><option>Cash</option><option>UPI</option><option>Bank transfer</option><option>Card</option><option>Cheque</option><option>Other</option></select></label>
+            <label>Amount received (₹)<input id="amountReceived" type="number" min="0" step="0.01" value="0"></label>
+            <label>Payment date<input id="paymentDate" type="date"></label>
+            <label>Payment reference / UTR<input id="paymentReference" placeholder="Transaction ID (optional)"></label>
+            <label>Supply type<select id="supplyType"><option value="intra">Intra-state (CGST + SGST)</option><option value="inter">Inter-state (IGST)</option></select></label>
+          </div>
+          <div class="section-title">GST supply details</div>
+          <div class="grid two">
+            <label>Place of supply (State)<input id="placeState" placeholder="Tamil Nadu"></label>
+            <label>Place of supply state code<input id="placeCode" maxlength="2" placeholder="33"></label>
+            <label class="wide">Delivery address (if different)<textarea id="deliveryAddress"></textarea></label>
+            <label>Reverse charge<select id="reverseCharge"><option>No</option><option>Yes</option></select></label>
+          </div>
+          <label class="deduction-field">Optional TDS / deduction (₹)<input id="tds" type="number" min="0" step="0.01" value="0"></label>
+          <div class="totals" id="totals"></div>
+          <div class="signature-settings">
+            <div><b>Authorised signature</b><small>Default signature is pre-filled. You can edit the name.</small></div>
+            <label>Signatory name<input id="signatory" value="Pavi"></label>
+          </div>
+          <div class="row wrap action-row">
+            <button class="btn primary" id="saveDraft">Save draft</button>
+            <button class="btn success" id="saveSent">Save invoice</button>
+            <button class="btn outline" id="previewBtn">Preview invoice</button>
+            <button class="btn ghost" id="clearBtn">Clear form</button>
+          </div>
+        </div>
+        <aside class="live-preview-panel">
+          <div class="live-preview-heading">
+            <div><span class="tag">LIVE PREVIEW</span><h3>Invoice preview</h3><p>Updates while you type (with QR)</p></div>
+            <span class="live-pulse"></span>
+          </div>
+          <div id="livePaper" class="paper live-paper"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PREVIEW VIEW -->
+    <section id="preview" class="view hidden">
+      <div class="row between no-print preview-actions">
+        <div><h2>Invoice preview</h2><p class="subheading">Review before printing or saving as PDF.</p></div>
+        <div class="row wrap">
+          <button class="btn ghost" id="backEdit">← Back to editor</button>
+          <button class="btn primary" id="printBtn">Print / Save PDF</button>
+        </div>
+      </div>
+      <div id="paper" class="paper"></div>
+    </section>
+
+    <!-- HISTORY VIEW -->
+    <section id="history" class="view hidden">
+      <div class="panel">
+        <div class="panel-head history-head">
+          <div><h2>Invoice history</h2><p>Search, edit and track every invoice.</p></div>
+          <div class="row wrap">
+            <input id="historySearch" placeholder="Search invoice or client">
+            <button class="btn soft" id="exportJson">Export JSON</button>
+            <button class="btn soft" id="exportCsv">Export CSV</button>
+            <label class="btn soft import-label">Import JSON<input id="importJson" type="file" accept="application/json" hidden></label>
+          </div>
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- CLIENTS VIEW -->
+    <section id="clients" class="view hidden">
+      <div class="panel">
+        <div class="panel-head"><div><h2>Client directory</h2><p>Customers collected from your invoices.</p></div></div>
+        <div id="clientList"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS VIEW -->
+    <section id="settings" class="view hidden">
+      <div class="panel">
+        <div class="panel-head"><div><h2>Settings</h2><p>Save your business profile once. It will appear automatically on every new invoice.</p></div></div>
+        <div class="section-title">Business profile</div>
+        <div class="grid two">
+          <label>Business name<input id="profileName" placeholder="Your registered business name"></label>
+          <label>Business email<input id="profileEmail" type="email" placeholder="you@business.com"></label>
+          <label>Business phone<input id="profilePhone" type="tel" inputmode="numeric" maxlength="10" minlength="10" placeholder="9876543210"></label>
+          <label>GSTIN<input id="profileGstin" maxlength="15" minlength="15" autocomplete="off" placeholder="15-character GSTIN"></label>
+          <label>State<input id="profileState" placeholder="Tamil Nadu"></label>
+          <label>State code<input id="profileCode" maxlength="2" placeholder="33"></label>
+          <label class="wide">Business address<textarea id="profileAddress" rows="2" placeholder="Full business address"></textarea></label>
+          <label>Bank name<input id="profileBankName" placeholder="Bank name"></label>
+          <label>Account holder<input id="profileAccountName" placeholder="Account holder name"></label>
+          <label>Account number<input id="profileAccountNumber" placeholder="Account number"></label>
+          <label>IFSC code<input id="profileIfsc" placeholder="IFSC code"></label>
+          <label>Branch<input id="profileBranch" placeholder="Branch name"></label>
+          <label>UPI ID<input id="profileUpi" placeholder="name@bank"></label>
+          <label>Business logo<input id="profileLogo" type="file" accept="image/*"></label>
+          <label>Signature image<input id="profileSignature" type="file" accept="image/*"></label>
+        </div>
+        <div class="section-title">Invoice defaults</div>
+        <div class="grid two">
+          <label>Invoice prefix<input id="prefixSetting" value="INV"></label>
+          <label>Default GST rate<select id="defaultGst"><option>0</option><option>5</option><option>12</option><option selected>18</option><option>28</option></select></label>
+          <label>Currency<select id="currency"><option value="INR">INR — Indian Rupee</option></select></label>
+          <label>Default terms<textarea id="defaultTerms" rows="3"></textarea></label>
+        </div>
+        <div class="row wrap settings-actions">
+          <button class="btn primary" id="saveSettings">Save business profile &amp; settings</button>
+          <button class="btn outline" id="backupBtn">Download full backup</button>
+        </div>
+        <p class="hint">Your business profile is saved in this browser and reused for new invoices. Export a backup regularly.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="scroll-controls">
+  <button id="scrollDown" aria-label="Scroll down" title="Scroll down">↓</button>
+  <button id="scrollTop" aria-label="Back to top" title="Back to top">↑</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
